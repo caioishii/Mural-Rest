@@ -21,13 +21,29 @@ A aplicação usa MySQL. Crie o banco antes de iniciar:
 CREATE DATABASE muralrest;
 ```
 
-Ajuste usuário e senha em `src/main/resources/application.properties` se necessário.
+O usuário e a senha do banco não ficam no código: a aplicação lê as variáveis de ambiente `DB_USERNAME` e `DB_PASSWORD`. Defina-as antes de executar (veja abaixo).
 
 ## Executando
 
+Requisitos: Java 21 e MySQL.
+
+Defina as variáveis de ambiente com o usuário e a senha do seu MySQL e inicie a aplicação:
+
 ```bash
+# Linux / macOS
+export DB_USERNAME=seu_usuario
+export DB_PASSWORD=sua_senha
 ./mvnw spring-boot:run
 ```
+
+```powershell
+# Windows (PowerShell)
+$env:DB_USERNAME="seu_usuario"
+$env:DB_PASSWORD="sua_senha"
+.\mvnw.cmd spring-boot:run
+```
+
+Em uma IDE (por exemplo, IntelliJ), defina as mesmas variáveis em Run > Edit Configurations > Environment variables.
 
 Na primeira execução são criados dois usuários (`admin`/`admin` e `user`/`user`) e algumas mensagens de exemplo.
 
